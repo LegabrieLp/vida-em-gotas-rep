@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Encontre hemocentros e serviços de coleta de sangue. Conheça a importância das instituições e saiba onde procurar locais de doação."
+    >
+
+    <title>Hemocentros | Vida em Gotas</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">♥</span>
+                <span>Vida em <strong>Gotas</strong></span>
+            </a>
+
+            <nav class="navigation" aria-label="Navegação principal">
+                <a href="../index.html">Início</a>
+                <a href="como-doar.html">Como doar</a>
+                <a href="tipos-sanguineos.html">Tipos sanguíneos</a>
+                <a href="hemocentros.html" class="active" aria-current="page">Hemocentros</a>
+                <a href="campanhas.html">Campanhas</a>
+                <a href="conteudos.html">Conteúdos</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Ativar tema escuro"
+                    title="Alternar tema"
+                >
+                    ☾
+                </button>
+
+                <a href="login.html" class="btn-login">Entrar</a>
+
+                <a href="cadastro.html" class="btn btn-primary">
+                    Cadastre-se
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Apresentação -->
+        <section class="hero page-hero hemocenters-hero">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="eyebrow">
+                        ENCONTRE UM LOCAL DE DOAÇÃO
+                    </span>
+
+                    <h1>
+                        Encontre um lugar para
+                        <span>salvar vidas.</span>
+                    </h1>
+
+                    <p>
+                        Os hemocentros e serviços de hemoterapia
+                        desempenham um papel fundamental no atendimento
+                        à população. Conheça sua importância e descubra
+                        onde procurar instituições para realizar
+                        sua doação de sangue.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#buscar-hemocentro" class="btn btn-primary">
+                            Encontrar hemocentros
+                        </a>
+
+                        <a href="como-doar.html" class="btn btn-outline">
+                            Saiba como doar
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="hero-card">
+
+                        <span class="hero-heart" aria-hidden="true">♥</span>
+
+                        <h2>Doe esperança.</h2>
+
+                        <p>
+                            Os hemocentros conectam a solidariedade
+                            dos doadores às necessidades de quem
+                            precisa de sangue.
+                        </p>
+
+                        <span class="hero-decoration">
+                            VIDA EM GOTAS
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Importância dos hemocentros -->
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">A IMPORTÂNCIA DA DOAÇÃO</span>
+
+                    <h2>
+                        Uma rede preparada para salvar vidas
+                    </h2>
+
+                    <p>
+                        Os serviços de hemoterapia são responsáveis
+                        por etapas essenciais do processo de doação
+                        e transfusão de sangue.
+                    </p>
+
+                </div>
+
+                <div class="hemocenter-info-grid">
+
+                    <article class="hemocenter-info-card">
+
+                        <div class="hemocenter-info-icon" aria-hidden="true">
+                            🩸
+                        </div>
+
+                        <h3>Coleta de sangue</h3>
+
+                        <p>
+                            Realização de procedimentos de coleta,
+                            seguindo critérios técnicos e protocolos
+                            de segurança.
+                        </p>
+
+                    </article>
+
+                    <article class="hemocenter-info-card">
+
+                        <div class="hemocenter-info-icon" aria-hidden="true">
+                            🔬
+                        </div>
+
+                        <h3>Processamento</h3>
+
+                        <p>
+                            Preparação e análise dos componentes
+                            sanguíneos para utilização nos serviços
+                            de saúde.
+                        </p>
+
+                    </article>
+
+                    <article class="hemocenter-info-card">
+
+                        <div class="hemocenter-info-icon" aria-hidden="true">
+                            🏥
+                        </div>
+
+                        <h3>Atendimento à população</h3>
+
+                        <p>
+                            Disponibilização de hemocomponentes
+                            para atender às necessidades de pacientes
+                            e instituições de saúde.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Busca de hemocentros -->
+        <section class="hemocenter-search-section section"
+            id="buscar-hemocentro">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">ENCONTRE UM LOCAL DE DOAÇÃO</span>
+
+                    <h2>Procure um hemocentro</h2>
+
+                    <p>
+                        Informe sua localização para encontrar
+                        instituições e serviços de coleta disponíveis.
+                    </p>
+
+                </div>
+
+                <div class="hemocenter-search-box">
+
+                    <form class="hemocenter-search-form">
+
+                        <div class="form-group">
+
+                            <label for="state">Estado</label>
+
+                            <select id="state" name="state">
+
+                                <option value="">Selecione o estado</option>
+                                <option value="AC">Acre</option>
+                                <option value="AL">Alagoas</option>
+                                <option value="AP">Amapá</option>
+                                <option value="AM">Amazonas</option>
+                                <option value="BA">Bahia</option>
+                                <option value="CE">Ceará</option>
+                                <option value="DF">Distrito Federal</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="GO">Goiás</option>
+                                <option value="MA">Maranhão</option>
+                                <option value="MT">Mato Grosso</option>
+                                <option value="MS">Mato Grosso do Sul</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="PA">Pará</option>
+                                <option value="PB">Paraíba</option>
+                                <option value="PR">Paraná</option>
+                                <option value="PE">Pernambuco</option>
+                                <option value="PI">Piauí</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="RN">Rio Grande do Norte</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="RO">Rondônia</option>
+                                <option value="RR">Roraima</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="SE">Sergipe</option>
+                                <option value="TO">Tocantins</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="city">Cidade</label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Digite o nome da cidade"
+                            >
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                        >
+                            Buscar hemocentros
+                        </button>
+
+                    </form>
+
+                    <p class="search-disclaimer">
+                        A consulta de instituições será habilitada
+                        nas próximas etapas do desenvolvimento.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Instituições -->
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">INSTITUIÇÕES</span>
+
+                    <h2>Locais de coleta</h2>
+
+                    <p>
+                        Consulte instituições e serviços de hemoterapia
+                        disponíveis em sua região.
+                    </p>
+
+                </div>
+
+                <div class="hemocenter-empty-state">
+
+                    <div class="empty-state-icon" aria-hidden="true">
+                        📍
+                    </div>
+
+                    <h3>Em breve, novos locais de coleta</h3>
+
+                    <p>
+                        Estamos preparando uma base de instituições
+                        para facilitar a localização de hemocentros
+                        e serviços de coleta.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Orientações -->
+        <section class="hemocenter-guidelines section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">ANTES DE SAIR DE CASA</span>
+
+                    <h2>Algumas orientações importantes</h2>
+
+                    <p>
+                        Antes de se deslocar até um local de coleta,
+                        procure confirmar as informações diretamente
+                        com a instituição.
+                    </p>
+
+                </div>
+
+                <div class="guidelines-grid">
+
+                    <article class="guideline-card">
+
+                        <span class="guideline-number">01</span>
+
+                        <h3>Confira os horários</h3>
+
+                        <p>
+                            Verifique os dias e horários de funcionamento
+                            do serviço de coleta.
+                        </p>
+
+                    </article>
+
+                    <article class="guideline-card">
+
+                        <span class="guideline-number">02</span>
+
+                        <h3>Consulte o atendimento</h3>
+
+                        <p>
+                            Confirme se é necessário agendamento prévio
+                            ou se o atendimento ocorre por ordem
+                            de chegada.
+                        </p>
+
+                    </article>
+
+                    <article class="guideline-card">
+
+                        <span class="guideline-number">03</span>
+
+                        <h3>Verifique as orientações</h3>
+
+                        <p>
+                            Consulte os critérios e recomendações
+                            informados pelo serviço de hemoterapia.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chamada para ação -->
+        <section class="cta-section">
+
+            <div class="container cta-content">
+
+                <div>
+
+                    <span class="eyebrow">
+                        SUA ATITUDE PODE FAZER A DIFERENÇA
+                    </span>
+
+                    <h2>
+                        Sua atitude pode ajudar a salvar vidas.
+                    </h2>
+
+                    <p>
+                        Informe-se sobre a doação de sangue,
+                        acompanhe campanhas e conheça os locais
+                        de coleta disponíveis.
+                    </p>
+
+                </div>
+
+                <a href="campanhas.html" class="btn btn-light">
+                    Conhecer campanhas
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <a href="../index.html" class="logo footer-logo">
+                    <span class="logo-icon" aria-hidden="true">♥</span>
+                    <span>Vida em <strong>Gotas</strong></span>
+                </a>
+
+                <p>
+                    Uma conexão que pode salvar vidas.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="como-doar.html">Como doar</a>
+                <a href="hemocentros.html">Hemocentros</a>
+                <a href="campanhas.html">Campanhas</a>
+                <a href="conteudos.html">Conteúdos</a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+
+            <p>
+                © 2026 Vida em Gotas. Projeto acadêmico.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="../js/theme.js"></script>
+
+</body>
+</html>

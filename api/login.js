@@ -1,0 +1,61 @@
+// js/login.js - manda e-mail e senha pra API conferir
+
+const API_URL = "http://127.0.0.1:8000";
+
+// Pego o formulário e os campos pelo TIPO, assim não depende dos ids do HTML
+const formulario = document.querySelector("form");
+const campoEmail = formulario.querySelector('input[type="email"]');
+const campoSenha = formulario.querySelector('input[type="password"]');
+
+// Cria o parágrafo de mensagem caso ele não exista no HTML
+let mensagem = document.getElementById("form-message");
+if (!mensagem) {
+  mensagem = document.createElement("p");
+  mensagem.id = "form-message";
+  formulario.appendChild(mensagem);
+}
+
+function mostrarMensagem(texto, deuCerto) {
+  mensagem.textContent = texto;
+  mensagem.style.color = deuCerto ? "green" : "crimson";
+}
+
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault(); // impede a página de recarregar
+
+  const dados = {
+    email: campoEmail.value.trim(),
+    senha: campoSenha.value,
+  };
+
+  try {
+    const resposta = await fetch(`${API_URL}/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+
+    const resultado = await resposta.json();
+
+    if (resposta.ok) {
+      // Guarda quem entrou no navegador (some quando fechar a aba)
+      sessionStorage.setItem(
+        "usuarioLogado",
+        JSON.stringify({ id: resultado.id, nome: resultado.nome })
+      );
+
+      mostrarMensagem(`Bem-vindo(a), ${resultado.nome}! Redirecionando...`, true);
+
+      // Espera 1,5 segundo pra pessoa ler a mensagem e vai pra página inicial
+      setTimeout(() => {
+        window.location.href = "../index.html";
+      }, 1500);
+    } else if (resposta.status === 422) {
+      mostrarMensagem("Preencha o e-mail e a senha.", false);
+    } else {
+      mostrarMensagem(resultado.detail, false);
+    }
+  } catch (erro) {
+    mostrarMensagem("Não consegui falar com o servidor. A API está ligada?", false);
+  }
+});

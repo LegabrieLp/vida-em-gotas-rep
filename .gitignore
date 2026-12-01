@@ -1,0 +1,41 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+vendor/
+
+# Ambientes Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Testes e cobertura
+.coverage
+htmlcov/
+
+# Builds e distribuições
+dist/
+build/
+*.db

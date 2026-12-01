@@ -1,0 +1,70 @@
+:root {
+    color-scheme: light;
+
+    /* Identidade visual */
+    --color-primary: #D62839;
+    --color-primary-dark: #A41628;
+    --color-secondary: #172B4D;
+
+    /* Cores auxiliares */
+    --color-success: #238636;
+    --color-background: #F4F6F8;
+    --color-surface: #FFFFFF;
+
+    /* Textos */
+    --color-text: #172B4D;
+    --color-text-secondary: #667085;
+
+    /* Bordas e sombras */
+    --color-border: #E4E7EC;
+    --shadow-card: 0 8px 24px rgba(23, 43, 77, 0.08);
+
+    /* Elementos visuais */
+    --hero-background: linear-gradient(120deg, #FFF5F5 0%, #FFFFFF 65%);
+    --hero-card-background: linear-gradient(145deg, #D62839, #A41628);
+    --footer-background: #101F38;
+    --footer-text: #D0D5DD;
+    --footer-border: rgba(255, 255, 255, 0.15);
+
+    /* Tipografia */
+    --font-primary: Arial, Helvetica, sans-serif;
+
+    /* Layout */
+    --container-width: 1200px;
+
+    /* Espaçamentos */
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 32px;
+    --spacing-section: 80px;
+
+    /* Bordas */
+    --radius-small: 8px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+}
+
+/* Tema escuro */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #FF6575;
+    --color-primary-dark: #E8495C;
+    --color-secondary: #0E1B30;
+
+    --color-success: #4ADE80;
+    --color-background: #111827;
+    --color-surface: #1B2638;
+
+    --color-text: #F2F4F7;
+    --color-text-secondary: #B8C2D1;
+
+    --color-border: #344054;
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+    --hero-background: linear-gradient(120deg, #1B2638 0%, #111827 100%);
+    --hero-card-background: linear-gradient(145deg, #A41628, #6F1020);
+    --footer-background: #0B1220;
+    --footer-text: #B8C2D1;
+    --footer-border: rgba(255, 255, 255, 0.12);
+}

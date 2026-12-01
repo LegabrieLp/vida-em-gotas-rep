@@ -1,0 +1,79 @@
+// js/cadastro.js - manda o formulário de cadastro pra API
+
+const API_URL = "http://127.0.0.1:8000";
+
+const formulario = document.getElementById("registration-form");
+
+// Cria o parágrafo de mensagem caso ele não exista no HTML
+let mensagem = document.getElementById("form-message");
+if (!mensagem) {
+  mensagem = document.createElement("p");
+  mensagem.id = "form-message";
+  formulario.appendChild(mensagem);
+}
+
+function mostrarMensagem(texto, deuCerto) {
+  mensagem.textContent = texto;
+  mensagem.style.color = deuCerto ? "green" : "crimson";
+}
+
+// Nome amigável de cada campo, pra mostrar qual está errado
+const nomesDosCampos = {
+  nome: "Nome completo",
+  email: "E-mail",
+  telefone: "Telefone",
+  data_nascimento: "Data de nascimento",
+  tipo_sanguineo: "Tipo sanguíneo",
+  cidade: "Cidade",
+  estado: "Estado",
+  senha: "Senha (mínimo 6 caracteres)",
+};
+
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault(); // impede a página de recarregar
+
+  const senha = document.getElementById("senha").value;
+  const confirmarSenha = document.getElementById("confirmar-senha").value;
+
+  // Confere as senhas aqui mesmo, antes de chamar a API
+  if (senha !== confirmarSenha) {
+    mostrarMensagem("As senhas não são iguais.", false);
+    return;
+  }
+
+  const dados = {
+    nome: document.getElementById("nome").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    telefone: document.getElementById("telefone").value.replace(/\D/g, ""), // só números
+    data_nascimento: document.getElementById("data-nascimento").value,
+    tipo_sanguineo: document.getElementById("tipo-sanguineo").value,
+    cidade: document.getElementById("cidade").value.trim(),
+    estado: document.getElementById("estado").value,
+    senha: senha,
+    consentimento: document.getElementById("consentimento").checked,
+    notificacoes: document.getElementById("notificacoes").checked,
+  };
+
+  try {
+    const resposta = await fetch(`${API_URL}/doadores`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+
+    const resultado = await resposta.json();
+
+    if (resposta.ok) {
+      mostrarMensagem(resultado.mensagem, true);
+      formulario.reset();
+    } else if (resposta.status === 422) {
+      // erro de validação do FastAPI: detail vem como lista, o último item de "loc" é o campo
+      const campo = resultado.detail[0].loc[resultado.detail[0].loc.length - 1];
+      mostrarMensagem(`Confira o campo: ${nomesDosCampos[campo] || campo}.`, false);
+    } else {
+      mostrarMensagem(resultado.detail, false);
+    }
+  } catch (erro) {
+    mostrarMensagem("Não consegui falar com o servidor. A API está ligada?", false);
+  }
+});

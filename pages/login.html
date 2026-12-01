@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesse sua conta no Vida em Gotas e acompanhe campanhas e iniciativas de doação de sangue.">
+    <title>Entrar | Vida em Gotas</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">♥</span>
+                <span>Vida em <strong>Gotas</strong></span>
+            </a>
+
+            <nav class="navigation" aria-label="Navegação principal">
+                <a href="../index.html">Início</a>
+                <a href="como-doar.html">Como doar</a>
+                <a href="tipos-sanguineos.html">Tipos sanguíneos</a>
+                <a href="hemocentros.html">Hemocentros</a>
+                <a href="campanhas.html">Campanhas</a>
+                <a href="conteudos.html">Conteúdos</a>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Ativar tema escuro"
+                    title="Alternar tema">
+                    ☾
+                </button>
+
+                <a href="login.html" class="btn-login active" aria-current="page">
+                    Entrar
+                </a>
+
+                <a href="cadastro.html" class="btn btn-primary">
+                    Cadastre-se
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero page-hero login-hero">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="eyebrow">Bem-vindo de volta</span>
+
+                    <h1>
+                        Sua conexão com a
+                        <span>solidariedade.</span>
+                    </h1>
+
+                    <p>
+                        Entre na sua conta para acompanhar campanhas,
+                        acessar informações e continuar fazendo parte
+                        dessa corrente que pode salvar vidas.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="cadastro.html" class="btn btn-primary">
+                            Criar minha conta
+                        </a>
+
+                        <a href="campanhas.html" class="btn btn-outline">
+                            Conhecer campanhas
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <span class="hero-heart" aria-hidden="true">♥</span>
+                        <h2>Uma conexão que pode salvar vidas.</h2>
+                        <p>
+                            A informação aproxima pessoas e fortalece
+                            a cultura da doação de sangue.
+                        </p>
+                        <span class="hero-decoration">VIDA EM GOTAS</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section login-section" id="formulario-login">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Acesse sua conta</span>
+                    <h2>Que bom ter você aqui!</h2>
+                    <p>
+                        Informe suas credenciais para acessar a plataforma.
+                    </p>
+                </div>
+
+                <div class="login-container">
+
+                    <form class="login-form" id="login-form">
+
+                        <div class="login-form-icon" aria-hidden="true">
+                            ♥
+                        </div>
+
+                        <div class="form-section-heading">
+                            <h3>Entrar no Vida em Gotas</h3>
+                            <p>Preencha seus dados de acesso.</p>
+                        </div>
+
+                        <div class="login-fields">
+
+                            <div class="form-group">
+                                <label for="email-login">E-mail</label>
+
+                                <input
+                                    type="email"
+                                    id="email-login"
+                                    name="email"
+                                    placeholder="seuemail@exemplo.com"
+                                    autocomplete="username"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="senha-login">Senha</label>
+
+                                <input
+                                    type="password"
+                                    id="senha-login"
+                                    name="senha"
+                                    placeholder="Digite sua senha"
+                                    autocomplete="current-password"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="login-options">
+
+                            <label class="checkbox-group">
+                                <input
+                                    type="checkbox"
+                                    id="manter-conectado"
+                                    name="manter-conectado">
+
+                                <span>Manter conectado</span>
+                            </label>
+
+                            <a href="#" class="forgot-password">
+                                Esqueci minha senha
+                            </a>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary login-submit">
+                            Entrar
+                        </button>
+
+                        <div class="login-register">
+                            <p>
+                                Ainda não possui uma conta?
+                                <a href="cadastro.html">Cadastre-se.</a>
+                            </p>
+                        </div>
+
+                        <p class="login-disclaimer">
+                            O acesso à plataforma é destinado aos usuários
+                            cadastrados no Vida em Gotas.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="cta-section">
+            <div class="container cta-content">
+
+                <div>
+                    <span class="eyebrow">Faça parte dessa iniciativa</span>
+
+                    <h2>A solidariedade começa com uma atitude.</h2>
+
+                    <p>
+                        Ainda não faz parte da nossa comunidade?
+                        Cadastre-se e acompanhe as iniciativas de doação.
+                    </p>
+                </div>
+
+                <a href="cadastro.html" class="btn btn-light">
+                    Cadastre-se
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="logo footer-logo">
+                    <span class="logo-icon" aria-hidden="true">♥</span>
+                    <span>Vida em <strong>Gotas</strong></span>
+                </a>
+
+                <p>Uma conexão que pode salvar vidas.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="como-doar.html">Como doar</a>
+                <a href="hemocentros.html">Hemocentros</a>
+                <a href="campanhas.html">Campanhas</a>
+                <a href="conteudos.html">Conteúdos</a>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 Vida em Gotas. Projeto acadêmico.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+  <script src="../api/login.js"></script>
+
+</body>
+</html>

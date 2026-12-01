@@ -1,0 +1,313 @@
+@media (max-width: 1100px) {
+
+    .header-content {
+        flex-wrap: wrap;
+        padding: 18px 0;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .abo-grid,
+    .blood-types-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hemocenter-info-grid,
+    .guidelines-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hemocenter-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hemocenter-search-form button {
+        grid-column: 1 / -1;
+    }
+
+    .campaign-benefits-grid,
+    .campaigns-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .campaign-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-benefits-grid,
+    .contents-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --spacing-section: 55px;
+    }
+
+    .header-content {
+        justify-content: space-between;
+    }
+
+    .navigation {
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .navigation a {
+        font-size: 0.82rem;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        min-height: auto;
+    }
+
+    .hero-card {
+        max-width: 100%;
+    }
+
+    .intro-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .rh-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .abo-grid,
+    .blood-types-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hemocenter-info-grid,
+    .guidelines-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hemocenter-search-box {
+        padding: 25px;
+    }
+
+    .hemocenter-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hemocenter-search-form button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .campaign-benefits-grid,
+    .campaigns-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campaign-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .campaign-share-content {
+        padding: 30px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .content-benefits-grid,
+    .contents-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .registration-container {
+        max-width: 800px;
+    }
+
+    .content-trust-content {
+        padding: 30px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .registration-form {
+        padding: 32px 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-full {
+        grid-column: auto;
+    }
+
+    .login-form {
+        padding: 32px 25px;
+    }
+
+    .login-options {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero-text h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .section-heading h2 {
+        font-size: 1.9rem;
+    }
+
+    .intro-content h2 {
+        font-size: 1.9rem;
+    }
+
+    .cta-content h2 {
+        font-size: 1.7rem;
+    }
+
+    .abo-grid,
+    .blood-types-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rh-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .compatibility-table th,
+    .compatibility-table td {
+        padding: 14px 12px;
+        font-size: 0.85rem;
+    }
+
+    .hemocenter-search-box {
+        padding: 20px;
+    }
+
+    .hemocenter-empty-state {
+        padding: 40px 20px;
+    }
+
+    .hemocenter-info-card,
+    .guideline-card {
+        padding: 24px;
+    }
+
+    .campaign-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campaign-share-content {
+        padding: 25px 20px;
+    }
+
+    .campaign-share-icon {
+        min-width: 75px;
+        height: 75px;
+    }
+
+    .content-categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-trust-content {
+        padding: 25px 20px;
+    }
+
+    .content-trust-icon {
+        min-width: 75px;
+        height: 75px;
+    }
+
+    .registration-form {
+        padding: 25px 18px;
+    }
+
+    .form-section-heading h3 {
+        font-size: 1.15rem;
+    }
+
+    .form-consent {
+        gap: 20px;
+    }
+
+    .checkbox-group {
+        font-size: 0.82rem;
+    }
+
+    .login-form {
+        padding: 25px 18px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .login-form-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 2.1rem;
+    }
+}

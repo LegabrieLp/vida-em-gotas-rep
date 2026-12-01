@@ -1,0 +1,385 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    background: var(--color-background);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+.section {
+    padding: var(--spacing-section) 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+p {
+    color: var(--color-text-secondary);
+}
+
+/* Cabeçalho */
+.header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    z-index: 10;
+}
+
+.header-content {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.3rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.logo strong {
+    color: var(--color-primary);
+}
+
+.logo-icon {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navigation a {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    transition: color 0.2s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--color-primary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-login {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Botões */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: var(--radius-small);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    color: var(--color-surface);
+    background: var(--color-primary);
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--color-border);
+    color: var(--color-secondary);
+    background: var(--color-surface);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-light {
+    color: var(--color-primary);
+    background: var(--color-surface);
+}
+
+.btn-light:hover {
+    background: var(--color-background);
+}
+
+/* Hero */
+.hero {
+    padding: 90px 0;
+    background: var(--hero-background);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    max-width: 650px;
+    margin-bottom: 24px;
+}
+
+.hero-text h1 span {
+    color: var(--color-primary);
+}
+
+.hero-text p {
+    max-width: 580px;
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 390px;
+    min-height: 330px;
+    padding: 45px 35px;
+    border-radius: var(--radius-large);
+    color: white;
+    background: var(--hero-card-background);
+    box-shadow: 0 25px 50px rgba(164, 22, 40, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-heart {
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero-card h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.hero-card p {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-decoration {
+    margin-top: 35px;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+/* Apresentação */
+.intro {
+    background: var(--color-surface);
+}
+
+.intro-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.intro-content h2 {
+    font-size: 2.2rem;
+    max-width: 500px;
+}
+
+.intro-content p {
+    font-size: 1rem;
+}
+
+/* Como funciona */
+.how-it-works {
+    background: var(--color-background);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: 2.3rem;
+    margin-bottom: 14px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.step-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+}
+
+.step-number {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.step-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    margin-bottom: 22px;
+}
+
+.step-card a {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.step-card a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* Chamada para cadastro */
+.cta-section {
+    padding: 65px 0;
+    background: var(--color-secondary);
+}
+
+.cta-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.cta-content h2 {
+    color: var(--color-surface);
+    font-size: 2rem;
+    max-width: 650px;
+    margin-bottom: 14px;
+}
+
+.cta-content p {
+    color: #D0D5DD;
+}
+
+.cta-content .eyebrow {
+    color: #FFB5BE;
+}
+
+/* Rodapé */
+.footer {
+    padding-top: 45px;
+    background: var(--footer-background);
+    color: var(--color-surface);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-logo {
+    color: var(--color-surface);
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    color: var(--footer-text);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-links a {
+    color: var(--footer-text);
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--footer-border);
+    padding: 20px 0;
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+}

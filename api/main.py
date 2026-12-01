@@ -1,0 +1,250 @@
+# API do TCC Vida em Gotas - página de cadastro
+# Rodar (dentro da pasta api): python -m uvicorn main:app --reload
+
+import hashlib
+import hmac
+import os
+import sqlite3
+from datetime import date
+from typing import Optional
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field, field_validator
+
+app = FastAPI(title="API Vida em Gotas")
+
+# CORS: libera o front (HTML/JS) a conversar com a API.
+# No TCC deixei "*" pra facilitar, em produção seria só o domínio do site.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+BANCO = "vida_em_gotas.db"
+
+TIPOS_SANGUINEOS = {"A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"}
+
+
+# ---------- Banco de dados ----------
+
+def conectar():
+    conexao = sqlite3.connect(BANCO)
+    conexao.row_factory = sqlite3.Row  # deixa acessar coluna pelo nome
+    return conexao
+
+
+def criar_tabela():
+    with conectar() as conexao:
+        conexao.execute(
+            """
+            CREATE TABLE IF NOT EXISTS doadores (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                telefone TEXT NOT NULL,
+                data_nascimento TEXT NOT NULL,
+                tipo_sanguineo TEXT,
+                cidade TEXT NOT NULL,
+                estado TEXT NOT NULL,
+                receber_notificacoes INTEGER NOT NULL DEFAULT 0,
+                senha_hash TEXT NOT NULL
+            )
+            """
+        )
+
+
+criar_tabela()
+
+
+# ---------- Validação do tipo sanguíneo (opcional) ----------
+
+def limpar_tipo(valor):
+    # O select do site manda "" (nada escolhido) ou "nao-sei": guardo como vazio (None)
+    if valor in (None, "", "nao-sei"):
+        return None
+    if valor not in TIPOS_SANGUINEOS:
+        raise ValueError("Tipo sanguíneo inválido")
+    return valor
+
+
+# ---------- Modelos (o que a API aceita receber) ----------
+
+class DoadorEntrada(BaseModel):
+    nome: str = Field(min_length=3, max_length=100)
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    telefone: str = Field(min_length=10, max_length=15)
+    data_nascimento: date  # formato AAAA-MM-DD
+    tipo_sanguineo: Optional[str] = None
+    cidade: str = Field(min_length=2, max_length=100)
+    estado: str = Field(pattern=r"^[A-Z]{2}$")
+    senha: str = Field(min_length=6, max_length=50)
+    consentimento: bool
+    notificacoes: bool = False
+
+    @field_validator("tipo_sanguineo")
+    @classmethod
+    def validar_tipo(cls, valor):
+        return limpar_tipo(valor)
+
+
+class DoadorAtualizacao(BaseModel):
+    nome: str = Field(min_length=3, max_length=100)
+    telefone: str = Field(min_length=10, max_length=15)
+    tipo_sanguineo: Optional[str] = None
+    cidade: str = Field(min_length=2, max_length=100)
+    estado: str = Field(pattern=r"^[A-Z]{2}$")
+
+    @field_validator("tipo_sanguineo")
+    @classmethod
+    def validar_tipo(cls, valor):
+        return limpar_tipo(valor)
+
+
+class LoginEntrada(BaseModel):
+    email: str
+    senha: str
+
+
+# ---------- Funções auxiliares ----------
+
+def gerar_hash(senha: str) -> str:
+    # Nunca guardar senha pura no banco: guardo o hash com um "sal" aleatório
+    sal = os.urandom(16)
+    hash_senha = hashlib.pbkdf2_hmac("sha256", senha.encode(), sal, 100_000)
+    return sal.hex() + ":" + hash_senha.hex()
+
+
+def verificar_senha(senha: str, senha_hash: str) -> bool:
+    # O hash guardado tem o formato "sal:hash". Refaço o cálculo com a senha digitada
+    # e o mesmo sal; se o resultado for igual, a senha está certa.
+    sal_hex, hash_hex = senha_hash.split(":")
+    novo_hash = hashlib.pbkdf2_hmac("sha256", senha.encode(), bytes.fromhex(sal_hex), 100_000)
+    return hmac.compare_digest(novo_hash.hex(), hash_hex)
+
+
+def calcular_idade(nascimento: date) -> int:
+    hoje = date.today()
+    idade = hoje.year - nascimento.year
+    if (hoje.month, hoje.day) < (nascimento.month, nascimento.day):
+        idade -= 1
+    return idade
+
+
+def linha_para_dict(linha) -> dict:
+    # Devolve o doador SEM a senha_hash
+    return {
+        "id": linha["id"],
+        "nome": linha["nome"],
+        "email": linha["email"],
+        "telefone": linha["telefone"],
+        "data_nascimento": linha["data_nascimento"],
+        "tipo_sanguineo": linha["tipo_sanguineo"],
+        "cidade": linha["cidade"],
+        "estado": linha["estado"],
+        "receber_notificacoes": bool(linha["receber_notificacoes"]),
+    }
+
+
+# ---------- Rotas ----------
+
+@app.get("/")
+def raiz():
+    return {"mensagem": "API Vida em Gotas no ar"}
+
+
+@app.post("/doadores", status_code=201)
+def cadastrar(doador: DoadorEntrada):
+    if not doador.consentimento:
+        raise HTTPException(status_code=400, detail="É preciso aceitar os termos de uso e a política de privacidade.")
+
+    idade = calcular_idade(doador.data_nascimento)
+    if idade < 16:
+        raise HTTPException(status_code=400, detail="É preciso ter pelo menos 16 anos para se cadastrar.")
+    if idade > 69:
+        raise HTTPException(status_code=400, detail="A doação de sangue é permitida até 69 anos.")
+
+    try:
+        with conectar() as conexao:
+            cursor = conexao.execute(
+                """
+                INSERT INTO doadores
+                    (nome, email, telefone, data_nascimento, tipo_sanguineo,
+                     cidade, estado, receber_notificacoes, senha_hash)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    doador.nome,
+                    doador.email.lower(),
+                    doador.telefone,
+                    doador.data_nascimento.isoformat(),
+                    doador.tipo_sanguineo,
+                    doador.cidade,
+                    doador.estado,
+                    1 if doador.notificacoes else 0,
+                    gerar_hash(doador.senha),
+                ),
+            )
+            novo_id = cursor.lastrowid
+    except sqlite3.IntegrityError:
+        raise HTTPException(status_code=409, detail="Esse e-mail já está cadastrado.")
+
+    return {"mensagem": "Cadastro realizado com sucesso!", "id": novo_id}
+
+
+@app.post("/login")
+def login(dados: LoginEntrada):
+    with conectar() as conexao:
+        linha = conexao.execute(
+            "SELECT * FROM doadores WHERE email = ?", (dados.email.strip().lower(),)
+        ).fetchone()
+
+    # Mesma mensagem para "e-mail não existe" e "senha errada",
+    # assim ninguém descobre quais e-mails estão cadastrados.
+    if linha is None or not verificar_senha(dados.senha, linha["senha_hash"]):
+        raise HTTPException(status_code=401, detail="E-mail ou senha incorretos.")
+
+    return {"mensagem": "Login realizado com sucesso!", "id": linha["id"], "nome": linha["nome"]}
+
+
+@app.get("/doadores")
+def listar():
+    with conectar() as conexao:
+        linhas = conexao.execute("SELECT * FROM doadores ORDER BY id").fetchall()
+    return [linha_para_dict(linha) for linha in linhas]
+
+
+@app.get("/doadores/{doador_id}")
+def buscar(doador_id: int):
+    with conectar() as conexao:
+        linha = conexao.execute("SELECT * FROM doadores WHERE id = ?", (doador_id,)).fetchone()
+    if linha is None:
+        raise HTTPException(status_code=404, detail="Doador não encontrado.")
+    return linha_para_dict(linha)
+
+
+@app.put("/doadores/{doador_id}")
+def atualizar(doador_id: int, dados: DoadorAtualizacao):
+    with conectar() as conexao:
+        cursor = conexao.execute(
+            """
+            UPDATE doadores
+            SET nome = ?, telefone = ?, tipo_sanguineo = ?, cidade = ?, estado = ?
+            WHERE id = ?
+            """,
+            (dados.nome, dados.telefone, dados.tipo_sanguineo, dados.cidade, dados.estado, doador_id),
+        )
+    if cursor.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Doador não encontrado.")
+    return {"mensagem": "Dados atualizados com sucesso!"}
+
+
+@app.delete("/doadores/{doador_id}")
+def deletar(doador_id: int):
+    with conectar() as conexao:
+        cursor = conexao.execute("DELETE FROM doadores WHERE id = ?", (doador_id,))
+    if cursor.rowcount == 0:
+        raise HTTPException(status_code=404, detail="Doador não encontrado.")
+    return {"mensagem": "Doador removido."}
